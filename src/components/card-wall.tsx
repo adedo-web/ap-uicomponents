@@ -119,14 +119,14 @@ export function CardWall() {
     <section id="start" className="cw">
       <div className="cw-block cw-top" aria-hidden="true">
         <div className="cw-col" style={{ width: 300, marginTop: 34 }}>
-          <Card title="Rebuilds that burn time">
+          <Card title="Time lost to rebuilding">
             <p className="cw-big">
-              18%<small>of build time</small>
+              18%<small>of dev time</small>
             </p>
             <Meter
               rows={[
-                ["Same failing test, run again", "31%", 82],
-                ["Design pasted in twice", "24%", 55],
+                ["Same part rebuilt per project", "31%", 82],
+                ["Focus bugs fixed again", "24%", 55],
               ]}
             />
           </Card>
@@ -134,14 +134,10 @@ export function CardWall() {
         </div>
 
         <div className="cw-col" style={{ width: 400 }}>
-          <StatRow label="Scored by your own tests" value="452 checks" />
-          <StatRow label="Scored by a written rubric" value="48 checks" />
-          <StatRow label="Runs in all" value="27,000" />
-          <Card
-            title="One screen, up close"
-            meta="PR #1842"
-            className="cw-chart"
-          >
+          <StatRow label="Automated checks" value="452 checks" />
+          <StatRow label="Manual accessibility reviews" value="48 reviews" />
+          <StatRow label="Test runs" value="27,000" />
+          <Card title="One part, up close" meta="Dialog" className="cw-chart">
             <Ticks
               seed={3}
               n={20}
@@ -152,41 +148,41 @@ export function CardWall() {
         </div>
 
         <div className="cw-col" style={{ width: 250 }}>
-          <Big title="Left out" value="37" sub="screens, with reasons" />
-          <Big title="Passed first try" value="62%" sub="of merged PRs" />
+          <Big title="Parts left out" value="37" sub="ideas, with reasons" />
+          <Big title="Worked first try" value="62%" sub="of copy-ins" />
         </div>
 
         <div className="cw-col" style={{ width: 250 }}>
-          <StatRow label="Engineers read" value="34" />
-          <Card title="Rule changes">
+          <StatRow label="Docs pages" value="34" />
+          <Card title="Tokens kept">
             <p className="cw-big">
-              9 of 14<small>kept</small>
+              9 of 14<small>unchanged</small>
             </p>
             <StepSpark />
           </Card>
         </div>
 
         <div className="cw-col" style={{ width: 316 }}>
-          <Card title="Screens by kind" meta="500 screens">
+          <Card title="Parts by kind" meta="48 parts">
             <Meter
               rows={[
-                ["Form fixes", "124", 70],
-                ["Overlay issues", "96", 54],
-                ["Table work", "83", 46],
-                ["Layout refactors", "71", 40],
+                ["Inputs", "14", 70],
+                ["Overlays", "9", 54],
+                ["Data display", "8", 46],
+                ["Layout", "6", 40],
               ]}
             />
           </Card>
         </div>
 
         <div className="cw-col" style={{ width: 300, marginTop: 70 }}>
-          <Card title="One part, every screen">
+          <Card title="One part, every project">
             <p className="cw-part">
               <ComponentIcon name="Dialog" /> Dialog
             </p>
             <div className="cw-rainbow" />
           </Card>
-          <StatRow label="Pilot cohort" value="12 teams" />
+          <StatRow label="Projects using it" value="12" />
           <Card title="Parts worth keeping">
             <p className="cw-big">6 of 18</p>
             <ul className="cw-pairs">
@@ -208,41 +204,41 @@ export function CardWall() {
       </div>
 
       <div className="cw-center">
-        <h2>See what your screens say.</h2>
+        <h2>Start with the parts you need.</h2>
         <p>
-          Estimate your baseline with the{" "}
-          <a href="#developers">bundle weight calculator</a>.
+          Browse everything in the <a href="#library">component list</a>, or copy
+          the CLI command below.
         </p>
-        <PillForm label="Apply for a free audit" />
+        <PillForm command="npx ap-ui init" label="Copy command" />
       </div>
 
       <div className="cw-block cw-bottom" aria-hidden="true">
         <div className="cw-col" style={{ width: 232, marginTop: 24 }}>
-          <StatRow label="Screens read" value="1,284" />
+          <StatRow label="Installs" value="1,284" />
           <Card className="cw-chart cw-tall">
             <Ticks seed={11} n={28} hi={[5, 12, 19, 25]} tone="red" />
             <p className="cw-foot">
-              <span>failing test, run again</span>
-              <code>4 times</code>
+              <span>focus bugs fixed</span>
+              <code>4 this week</code>
             </p>
           </Card>
         </div>
 
         <div className="cw-col" style={{ width: 232, marginTop: 0 }}>
-          <Big title="Solved it" value="11 of 18" sub="parts" />
+          <Big title="Meet AAA contrast" value="11 of 18" sub="parts" />
           <Card className="cw-ghost cw-short" />
         </div>
 
         <div className="cw-col" style={{ width: 316 }}>
           <Card title="Weight by kind">
             <p className="cw-big">
-              41%<small>on form fixes</small>
+              41%<small>in data parts</small>
             </p>
             <Meter
               rows={[
-                ["Form fixes", "41%", 82],
-                ["Review and lint", "24%", 50],
-                ["Config and migration", "19%", 38],
+                ["Data display", "41%", 82],
+                ["Overlays", "24%", 50],
+                ["Inputs", "19%", 38],
               ]}
             />
           </Card>
@@ -254,10 +250,10 @@ export function CardWall() {
             <div className="cw-rainbow cw-rainbow-lg" />
             <ul className="cw-legend">
               {[
-                ["Dialog", "250 screens"],
-                ["Popover", "45 screens"],
-                ["Table", "37 screens"],
-                ["Tabs", "32 screens"],
+                ["Dialog", "250 installs"],
+                ["Popover", "45 installs"],
+                ["Table", "37 installs"],
+                ["Tabs", "32 installs"],
               ].map(([n, v]) => (
                 <li key={n}>
                   <span>{n}</span>
@@ -266,11 +262,7 @@ export function CardWall() {
               ))}
             </ul>
           </Card>
-          <Card
-            title="A token rule"
-            meta="fitted to your product"
-            className="cw-code"
-          >
+          <Card title="A token rule" meta="in your config" className="cw-code">
             <dl>
               <div>
                 <dt>when</dt>
@@ -278,7 +270,7 @@ export function CardWall() {
               </div>
               <div>
                 <dt>and</dt>
-                <dd>radius {"≤"} 12</dd>
+                <dd>radius {"\u2264"} 12</dd>
               </div>
               <div>
                 <dt>use</dt>
@@ -293,43 +285,39 @@ export function CardWall() {
         </div>
 
         <div className="cw-col" style={{ width: 316 }}>
-          <StatRow label="Held back from tuning" value="60 screens" />
-          <Card title="Pilot">
+          <StatRow label="Parts in review" value="6 parts" />
+          <Card title="Bundle size">
             <ul className="cw-pairs">
               <li>
-                <span>Weight per screen, before</span>
+                <span>A typical UI kit</span>
                 <code>184 KB</code>
               </li>
               <li>
-                <span>Pilot cohort</span>
+                <span>With AP UI parts</span>
                 <code className="ok">121 KB</code>
               </li>
             </ul>
           </Card>
-          <StatRow label="Screens that restyle from scratch" value="31%" />
-          <Card
-            title="The hardest screen solved"
-            meta="PR #1905"
-            className="cw-chart"
-          >
+          <StatRow label="Parts you restyle" value="31%" />
+          <Card title="The hardest part" meta="Combobox" className="cw-chart">
             <Ticks seed={21} n={16} hi={[9, 11]} tone="gold" />
           </Card>
         </div>
 
         <div className="cw-col" style={{ width: 300, marginTop: 8 }}>
-          <Card title="Weight per screen, by engineer">
+          <Card title="Weight spread">
             <p className="cw-big">
-              3.1{"×"}
-              <small>lowest to highest</small>
+              3.1{"\u00d7"}
+              <small>smallest to largest</small>
             </p>
             <Ticks seed={31} n={12} hi={[0]} />
           </Card>
-          <Card title="Where reviews stall" meta="per review">
+          <Card title="Where time goes" meta="per project">
             <Meter
               rows={[
-                ["Waiting on CI", "9 min", 90],
-                ["Hunting for the right part", "6 min", 62],
-                ["Waiting on design", "3 min", 34],
+                ["Rebuilding the same parts", "9 hr", 90],
+                ["Hunting for the right one", "6 hr", 62],
+                ["Fixing focus bugs", "3 hr", 34],
               ]}
             />
           </Card>

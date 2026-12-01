@@ -29,7 +29,7 @@ const groups: Group[] = [
       {
         label: "Components",
         desc: "48 accessible, themeable parts",
-        href: "#audit",
+        href: "#library",
         icon: Boxes,
       },
       {
@@ -52,7 +52,7 @@ const groups: Group[] = [
       {
         label: "Startups",
         desc: "Ship a polished UI this week",
-        href: "#audit",
+        href: "#library",
         icon: Rocket,
       },
       {
@@ -81,7 +81,7 @@ const groups: Group[] = [
       {
         label: "Accessibility",
         desc: "Keyboard and screen reader notes",
-        href: "#audit",
+        href: "#library",
         icon: LayoutTemplate,
       },
       {
@@ -277,15 +277,18 @@ export function SiteNav() {
                 </div>
               );
             })}
-            <a className="an-plain" href="#start">
-              Pricing
+            <a
+              className="an-plain"
+              href="https://github.com/topics/react-components"
+            >
+              GitHub
             </a>
           </nav>
         </div>
 
         <div className="an-right">
-          <a className="an-signin" href="#start">
-            Sign in
+          <a className="an-signin" href="#developers">
+            Docs
           </a>
           <a className="an-cta" href="#start">
             <GitBranch aria-hidden="true" size={15} strokeWidth={1.8} />
@@ -326,9 +329,9 @@ export function SiteNav() {
             ))}
           </section>
         ))}
-        <section aria-label="Pricing">
-          <a href="#start" onClick={close}>
-            Pricing
+        <section aria-label="GitHub">
+          <a href="https://github.com/topics/react-components" onClick={close}>
+            GitHub
           </a>
         </section>
         <a className="an-mobile-cta" href="#start" onClick={close}>

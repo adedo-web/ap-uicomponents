@@ -15,15 +15,23 @@ const STEPS = [
   {
     id: "problem",
     title: "The Problem",
-    sub: "Generic kits don’t fit your product",
+    sub: "Rebuilding the same parts, every time",
   },
   {
-    id: "diagnosis",
-    title: "The Diagnosis",
-    sub: "What your screens actually use",
+    id: "library",
+    title: "The Library",
+    sub: "Small, accessible, copy-in parts",
   },
-  { id: "audit", title: "The Audit", sub: "Built from screens you shipped" },
-  { id: "tuning", title: "The Tuning", sub: "Tokens fitted to your brand" },
+  {
+    id: "details",
+    title: "The Details",
+    sub: "Tokens, motion and focus built in",
+  },
+  {
+    id: "workflow",
+    title: "The Workflow",
+    sub: "Fit to your project in minutes",
+  },
 ];
 
 function Panel({
@@ -87,32 +95,30 @@ export function Story() {
         </Panel>
 
         <Panel step={0}>
-          <Copy title="Go deeper than a generic kit.">
+          <Copy title="Stop rebuilding the same parts.">
             <p className="lead">
-              As teams race to ship, one of the highest-mileage things you can
-              do as a leader is make sure your product&rsquo;s UI is built on
-              parts that actually fit.{" "}
+              Every project needs the same few dozen components, and every
+              project ends up with a slightly different copy of them.{" "}
               <span className="dim">
-                Small changes in component choice, tokens, and focus handling
-                make an enormous difference in how fast your team moves and how
-                many regressions you ship.
+                Small differences in focus handling, keyboard support, and
+                spacing add up to bugs you fix again and again.
               </span>
             </p>
             <p className="lead">
-              But how do you know if a change made things better or worse?
+              So what would it look like to build them once?
             </p>
             <p className="dim">
-              Public galleries give you a rough ranking of components, but what
-              looks right in a demo rarely translates 1:1 to your product. As
-              kits chase the same demos, the differences get harder to trust.
+              Big kits give you a rough catalogue, but they ship far more than
+              you need and are hard to bend to your design. Copy-in parts stay
+              small and fully yours.
             </p>
             <p className="lead">
-              That&rsquo;s why product teams build their own private audits. Why
-              shouldn&rsquo;t you do the same?
+              That&rsquo;s why AP UI is a set of parts you copy into your repo
+              and own. No lock-in, and no waiting on a release.
             </p>
             <p className="small">
-              Start with our <a href="#developers">open component scorecard</a>,
-              or let us audit yours with you.
+              Start with the <a href="#developers">open component list</a>, or
+              message me and I&rsquo;ll build the one you need.
             </p>
           </Copy>
         </Panel>
@@ -126,17 +132,16 @@ export function Story() {
         </Panel>
 
         <Panel step={2}>
-          <Copy title="An audit derived from your screens">
+          <Copy title="Picked for your screen">
             <p className="lead">
-              You&rsquo;ll get an audit you can rerun every time a new component
-              ships or your team changes its design tokens.
+              Describe a screen and you&rsquo;ll see which parts fit it, ranked
+              by weight and accessibility.
             </p>
             <p className="dim">
-              The checks come from screens your engineers already shipped. We
-              use their code and design snapshots to recreate the starting
-              point, down to a synthetic version of the data a screen depends
-              on. We grade the result against your tests or a rubric we write
-              with you.
+              Every part ships with keyboard support, focus handling, and
+              sensible defaults. You compare them against the screen
+              you&rsquo;re building, then copy the one that fits into your
+              project and make it yours.
             </p>
           </Copy>
         </Panel>
@@ -151,24 +156,37 @@ export function Story() {
         </Panel>
 
         <Panel step={3}>
-          <Copy title="Who we are.">
+          <Copy title="Who I am.">
             <p className="lead">
-              Our team has built and shipped interfaces used by millions of
-              people, and obsessed over every focus ring along the way.{" "}
+              I&rsquo;m a solo developer, and I built AP UI because I was tired
+              of rebuilding the same components every time a project needed a
+              particular one.{" "}
               <span className="dim">
-                We&rsquo;re a small group of interface engineers.
+                So I made them once, made them fit, and kept them copy-in so you
+                own the code.
               </span>
             </p>
             <p className="dim">
-              We care deeply about bringing engineering rigor to how teams build
-              UI so they can measure what works and make those gains stick.
+              I care about the small things: focus rings, motion that stays out
+              of the way, and parts that never make you start over.
             </p>
             <hr />
-            <h3>Give us a ring.</h3>
+            <h3>Say hello.</h3>
             <p className="dim">
-              Reach out at <a href="mailto:hello@ap-ui.dev">hello@ap-ui.dev</a>,
-              and tell us a bit about your needs. We&rsquo;d be happy to hop on
-              a call and tell you more.
+              Email me at{" "}
+              <a href="mailto:apreezofficial@gmail.com">
+                apreezofficial@gmail.com
+              </a>
+              , or message me on{" "}
+              <a
+                href="https://x.com/exdeveloper__"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                X @exdeveloper__
+              </a>
+              , and tell me a bit about what you&rsquo;re building. I&rsquo;m
+              happy to hop on a call.
             </p>
           </Copy>
         </Panel>
@@ -190,7 +208,7 @@ export function Story() {
           ))}
         </ol>
         <a className="st-apply" href="#start">
-          Apply now
+          Get the CLI
           <ArrowRight size={15} aria-hidden="true" />
         </a>
       </nav>

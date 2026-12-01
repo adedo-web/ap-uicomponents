@@ -131,9 +131,9 @@ export function DevShowcase() {
         </p>
         <h2>Components change. Your system doesn&rsquo;t.</h2>
         <p className="dv-sub">
-          AP UI is a CLI and a set of copy-in parts. It picks the right
-          component for each screen in Next.js, Vite, and Astro projects, and
-          keeps your tokens and rules in one place.
+          AP UI is a CLI and a set of copy-in parts. Add the component you need
+          to Next.js, Vite, and Astro projects, and keep your tokens and rules
+          in one place.
         </p>
 
         <div className="dv-stage">
