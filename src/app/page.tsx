@@ -14,9 +14,9 @@ export default function Home() {
         <Hero />
         <Statement />
         <section
-          id="audit"
+          id="library"
           className="dk-story"
-          aria-label="How the audit works"
+          aria-label="About the library"
         >
           <Story />
         </section>

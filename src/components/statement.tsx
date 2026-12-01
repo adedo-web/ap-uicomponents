@@ -5,12 +5,10 @@ export function Statement() {
     <section id="why" className="dk-statement">
       <Reveal>
         <p className="dk-gray">
-          If your product ships generic components, your team will be rebuilding
-          them again in 2027.
+          Every new project needs the same button, dialog, and table. You
+          shouldn&rsquo;t have to rebuild them each time.
         </p>
-        <p className="dk-white">
-          We&rsquo;ll audit your UI for free. Seriously.
-        </p>
+        <p className="dk-white">Copy them once. Own them forever.</p>
       </Reveal>
     </section>
   );

@@ -1,41 +1,61 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
-import { ArrowRight, Check, Search } from "lucide-react";
+import { useEffect, useId, useState, type FormEvent } from "react";
+import { Check, Copy, Terminal } from "lucide-react";
 
-type Status = "idle" | "error" | "done";
+type Status = "idle" | "error" | "done" | "failed";
 
-/** The pill-shaped audit request field (demo only: nothing leaves the browser). */
+/** An install-command field with a copy button. Nothing leaves the browser. */
 export function PillForm({
-  label = "Apply for a free audit",
+  command = "npx ap-ui add button",
+  label = "Copy command",
 }: {
+  command?: string;
   label?: string;
 }) {
   const id = useId();
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(command);
   const [status, setStatus] = useState<Status>("idle");
 
-  function onSubmit(e: FormEvent) {
+  useEffect(() => {
+    if (status !== "done") return;
+    const t = setTimeout(() => setStatus("idle"), 2600);
+    return () => clearTimeout(t);
+  }, [status]);
+
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    setStatus(value.trim() ? "done" : "error");
+    if (!value.trim()) {
+      setStatus("error");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(value);
+      setStatus("done");
+    } catch {
+      // Fallback for browsers that block the Clipboard API: select and copy.
+      const el = document.getElementById(`${id}-in`) as HTMLInputElement | null;
+      el?.select();
+      setStatus(document.execCommand("copy") ? "done" : "failed");
+    }
   }
 
   return (
     <div className="pf">
       <form className="hx-entry" onSubmit={onSubmit} noValidate>
-        <Search
+        <Terminal
           aria-hidden="true"
-          size={15}
+          size={16}
           strokeWidth={1.6}
           className="hx-entry-icon"
         />
         <label htmlFor={`${id}-in`} className="sr-only">
-          Work email or project name
+          Install command
         </label>
         <input
           id={`${id}-in`}
           type="text"
-          placeholder="Work email or project"
+          spellCheck={false}
           autoComplete="off"
           value={value}
           aria-invalid={status === "error"}
@@ -48,18 +68,12 @@ export function PillForm({
         <button type="submit" className="hx-submit">
           {status === "done" ? (
             <>
-              <Check aria-hidden="true" size={15} strokeWidth={2} /> Request
-              received
+              <Check aria-hidden="true" size={15} strokeWidth={2} /> Copied
             </>
           ) : (
             <>
+              <Copy aria-hidden="true" size={15} strokeWidth={1.8} />
               {label}
-              <ArrowRight
-                aria-hidden="true"
-                size={15}
-                strokeWidth={1.8}
-                className="hx-submit-arrow"
-              />
             </>
           )}
         </button>
@@ -67,13 +81,14 @@ export function PillForm({
       <p
         id={`${id}-status`}
         className="hx-status"
-        data-state={status}
+        data-state={status === "failed" ? "error" : status}
         role="status"
         aria-live="polite"
       >
-        {status === "error" && "Add an email or project name to continue."}
-        {status === "done" &&
-          "Thanks. This demo doesn’t send anything, so there’s nothing to wait for."}
+        {status === "error" && "Type a command to copy."}
+        {status === "done" && "Copied. Paste it in your terminal."}
+        {status === "failed" &&
+          "Couldn\u2019t reach the clipboard. Select the text and copy it by hand."}
       </p>
     </div>
   );

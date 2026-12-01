@@ -34,7 +34,7 @@ const POINTS: Point[] = [
 ];
 
 const PHASES: { group: Group | "All"; title: string }[] = [
-  { group: "All", title: "Every component, scored on your real stack" },
+  { group: "All", title: "Every component, by weight and accessibility" },
   { group: "Inputs", title: "Inputs: forms that stay out of your way" },
   { group: "Overlays", title: "Overlays: layers that manage focus" },
   { group: "Navigation", title: "Navigation: clear paths, keyboard first" },
@@ -154,7 +154,7 @@ export function BenchChart() {
         </span>
         <div className="hx-stage-title">
           <p className="hx-name">
-            AP<span>Bench</span>
+            AP<span>Parts</span>
           </p>
           <p className="hx-sub" key={phase} aria-live="polite">
             {active.title}

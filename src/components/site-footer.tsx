@@ -1,15 +1,15 @@
-import { GitBranch, Mail, MessageCircle } from "lucide-react";
+import { GitBranch, Mail } from "lucide-react";
 import { BrandMark } from "./site-nav";
 
 const columns = [
   {
     title: "Product",
     links: [
-      ["Components", "#audit"],
+      ["Components", "#library"],
       ["Design tokens", "#developers"],
       ["CLI", "#developers"],
       ["Templates", "#developers"],
-      ["Pricing", "#start"],
+      ["Roadmap", "#footer"],
     ],
   },
   {
@@ -25,20 +25,20 @@ const columns = [
     title: "Resources",
     links: [
       ["Docs", "#developers"],
-      ["Guides", "#audit"],
+      ["Guides", "#library"],
       ["Changelog", "#footer"],
-      ["Accessibility", "#audit"],
-      ["Support", "mailto:hello@ap-ui.dev"],
+      ["Accessibility", "#library"],
+      ["Support", "mailto:apreezofficial@gmail.com"],
     ],
   },
   {
     title: "Company",
     links: [
-      ["About", "#audit"],
-      ["Community", "#footer"],
+      ["About", "#library"],
+      ["X (@exdeveloper__)", "https://x.com/exdeveloper__"],
       ["Privacy", "#footer"],
-      ["Contact sales", "mailto:hello@ap-ui.dev"],
-      ["Sign in", "#start"],
+      ["Contact", "mailto:apreezofficial@gmail.com"],
+      ["GitHub", "https://github.com/topics/react-components"],
     ],
   },
 ] as const;
@@ -82,11 +82,24 @@ export function SiteFooter() {
               >
                 <GitBranch size={20} aria-hidden="true" />
               </a>
-              <a href="mailto:hello@ap-ui.dev" aria-label="Email us">
+              <a href="mailto:apreezofficial@gmail.com" aria-label="Email us">
                 <Mail size={20} aria-hidden="true" />
               </a>
-              <a href="#footer" aria-label="Community chat">
-                <MessageCircle size={20} aria-hidden="true" />
+              <a
+                href="https://x.com/exdeveloper__"
+                aria-label="Message me on X"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
               </a>
             </span>
           </div>

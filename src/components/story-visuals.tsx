@@ -6,7 +6,7 @@ import {
   ArrowRight,
   ArrowUp,
   FolderGit2,
-  GitPullRequest,
+  LayoutTemplate,
 } from "lucide-react";
 import { ComponentIcon } from "@/components/ui/icons";
 import { r2, rng, useInView, useIsVisible } from "./viz-utils";
@@ -70,10 +70,10 @@ export function BarcodeBoard() {
       <div className="st-board-head">
         <span>Component</span>
         <span className="st-board-mid">
-          Screen 373 · 5 of 18 parts fit · lightest Badge, 0.7 KB
+          Accessibility score · 18 parts · lightest is Badge at 0.7 KB
         </span>
         <span className="st-board-end">
-          <AlignJustify size={14} aria-hidden="true" /> Fit
+          <AlignJustify size={14} aria-hidden="true" /> Score
         </span>
       </div>
       <ul className="st-board-list">
@@ -111,9 +111,9 @@ export function BarcodeBoard() {
    ------------------------------------------------------------------------- */
 const N_BARS = 112;
 const PEAKS: { i: number; h: number; value: string; label: string }[] = [
-  { i: 21, h: 250, value: "184 KB", label: "#4127 Rebuild the settings page" },
-  { i: 57, h: 165, value: "96 KB", label: "#4093 Add the data table" },
-  { i: 89, h: 100, value: "48 KB", label: "#4151" },
+  { i: 21, h: 250, value: "26 KB", label: "Calendar: dates, ranges, keyboard" },
+  { i: 57, h: 165, value: "15 KB", label: "Combobox: search and select" },
+  { i: 89, h: 100, value: "7.5 KB", label: "Menu: nested, with typeahead" },
 ];
 
 export function CostBars() {
@@ -169,18 +169,19 @@ export function CostBars() {
         ))}
       </div>
       <div className="st-cost-axis">
-        <span>Day 1</span>
-        <span>Day 30</span>
+        <span>First release</span>
+        <span>Latest release</span>
       </div>
       <figcaption>
-        Example report: what each shipped screen weighed, over thirty days.
+        Example: the weight of each part across releases. A few heavy parts
+        stand out, and most stay tiny.
       </figcaption>
     </figure>
   );
 }
 
 /* -------------------------------------------------------------------------
-   3. Race: which part passes the audit for one merged pull request
+   3. Race: which part fits one screen
    ------------------------------------------------------------------------- */
 const LANES = [
   "Slider",
@@ -208,7 +209,7 @@ const SCENARIOS = [
     pass: 11,
     text: [
       "2 of 18",
-      " parts passed. The lightest was ",
+      " parts fit. The lightest was ",
       "Popover at 3.8 KB",
       ".",
     ],
@@ -216,29 +217,19 @@ const SCENARIOS = [
   {
     fail: 7,
     pass: 3,
-    text: [
-      "1 of 18",
-      " parts passed. The lightest was ",
-      "Badge at 0.7 KB",
-      ".",
-    ],
+    text: ["1 of 18", " parts fit. The lightest was ", "Badge at 0.7 KB", "."],
   },
   {
     fail: 13,
     pass: 9,
-    text: [
-      "3 of 18",
-      " parts passed. The lightest was ",
-      "Menu at 7.5 KB",
-      ".",
-    ],
+    text: ["3 of 18", " parts fit. The lightest was ", "Menu at 7.5 KB", "."],
   },
   {
     fail: 14,
     pass: 15,
     text: [
       "2 of 18",
-      " parts passed. The lightest was ",
+      " parts fit. The lightest was ",
       "Pagination at 4.5 KB",
       ".",
     ],
@@ -246,12 +237,7 @@ const SCENARIOS = [
   {
     fail: 12,
     pass: 6,
-    text: [
-      "4 of 18",
-      " parts passed. The lightest was ",
-      "Tabs at 2.6 KB",
-      ".",
-    ],
+    text: ["4 of 18", " parts fit. The lightest was ", "Tabs at 2.6 KB", "."],
   },
 ];
 
@@ -271,13 +257,13 @@ export function RaceChart() {
     <div ref={ref} className="st-race">
       <div className="st-race-head">
         <span className="st-repo">
-          <FolderGit2 size={18} aria-hidden="true" /> acme/web
+          <FolderGit2 size={18} aria-hidden="true" /> your-app
         </span>
         <span className="st-pr">
-          <GitPullRequest size={16} aria-hidden="true" /> Merged pull request
-          #1905
+          <LayoutTemplate size={16} aria-hidden="true" /> Screen: settings
+          dialog
         </span>
-        <code className="st-chip">dialog-focus</code>
+        <code className="st-chip">dialog</code>
         <span className="st-dashes" role="tablist" aria-label="Examples">
           {SCENARIOS.map((_, i) => (
             <button
@@ -292,7 +278,7 @@ export function RaceChart() {
           ))}
         </span>
       </div>
-      <h3 className="st-race-title">Fix a focus trap in the dialog</h3>
+      <h3 className="st-race-title">Pick a part for the settings dialog</h3>
       <div className="st-lanes">
         {LANES.map((name, i) => (
           <div
@@ -314,7 +300,7 @@ export function RaceChart() {
         {sc.text[3]}
       </p>
       <p className="st-note">
-        Example report: a merged pull request becomes a screen you can rerun.
+        Example: pick a screen and see which parts fit it, lightest first.
       </p>
     </div>
   );
@@ -410,16 +396,15 @@ export function TaskRows() {
       </ul>
       <div className="st-rainbow" aria-hidden="true" />
       <p className="st-note">
-        Example report: for each kind of UI, the lightest part within four
-        points of the best. Below, every screen mapped to the lightest part that
-        fits.
+        Example: for each kind of UI, the lightest part within four points of
+        the best accessibility score. Below, the whole library at a glance.
       </p>
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------
-   5. Step chart: fit score over tuning rounds
+   5. Step chart: accessibility score over releases
    ------------------------------------------------------------------------- */
 const SCORES = [52, 55, 55, 61, 64, 64, 58, 66, 71, 74, 74, 79];
 
@@ -435,16 +420,16 @@ export function StepChart() {
   return (
     <div ref={ref} className="st-steps" data-in={seen}>
       <div className="st-steps-head">
-        <span>Fit score by tuning round</span>
+        <span>Accessibility score by release</span>
         <span className="st-steps-miss">
-          A target missed
-          <em>You owe nothing</em>
+          Shipped in small steps
+          <em>Every release measured</em>
         </span>
       </div>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label="Fit score rising over twelve tuning rounds, dipping once at round seven"
+        aria-label="Accessibility score rising over twelve releases, dipping once at release seven"
       >
         {[50, 60, 70, 80].map((g) => (
           <g key={g}>
@@ -456,21 +441,21 @@ export function StepChart() {
         ))}
         <line className="st-target" x1={40} x2={W} y1={y(85)} y2={y(85)} />
         <text className="st-ytick" x={W - 4} y={y(85) - 8} textAnchor="end">
-          Target 85
+          Goal 85
         </text>
         <line className="st-dip" x1={x(6)} x2={x(6)} y1={y(58)} y2={H - 40} />
         <circle className="st-dipdot" cx={x(6)} cy={y(58)} r={5} />
         <text className="st-dipnote" x={x(6) + 14} y={y(58) + 4}>
-          Fit dipped
+          Fixed in the next release
         </text>
         <path className="st-line" d={path} pathLength={1} />
       </svg>
       <div className="st-steps-axis">
         <span>
-          Fit score <ArrowUp size={12} aria-hidden="true" />
+          Accessibility score <ArrowUp size={12} aria-hidden="true" />
         </span>
         <span>
-          Tuning rounds <ArrowRight size={12} aria-hidden="true" />
+          Releases <ArrowRight size={12} aria-hidden="true" />
         </span>
       </div>
     </div>
