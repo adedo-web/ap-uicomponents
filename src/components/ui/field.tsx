@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Check, Copy } from "lucide-react";
 import { Button } from "./index";
 export function Field({
   command = "npx ap-ui add button",
@@ -8,10 +9,17 @@ export function Field({
 }) {
   const [value, setValue] = useState(command);
   const [status, setStatus] = useState("Copies the install command.");
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
   async function copy() {
     try {
       await navigator.clipboard.writeText(value);
       setStatus("Copied. Ready for your terminal.");
+      setCopied(true);
     } catch {
       setStatus("Select the command and copy it manually.");
     }
@@ -29,7 +37,8 @@ export function Field({
           spellCheck={false}
         />
         <Button size="lg" onClick={copy}>
-          Copy <span aria-hidden="true">↗</span>
+          {copied ? <Check aria-hidden="true" size={16} /> : <Copy aria-hidden="true" size={16} />}
+          {copied ? "Copied" : "Copy"}
         </Button>
       </div>
       <p className="type-annotation" role="status">
