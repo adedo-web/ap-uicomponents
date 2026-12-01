@@ -1,4 +1,5 @@
 import type { ReactNode, ButtonHTMLAttributes } from "react";
+import { ComponentIcon } from "./icons";
 export function Button({
   children,
   variant = "default",
@@ -76,7 +77,7 @@ export function RankedList({
               <span className="ranked-name">
                 <span className="rank">{i + 1}</span>
                 <span className="component-icon" aria-hidden="true">
-                  {["◈", "⊞", "◉"][i]}
+                  <ComponentIcon name={name} />
                 </span>
                 {name}
               </span>
