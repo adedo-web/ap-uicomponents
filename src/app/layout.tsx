@@ -1,38 +1,33 @@
 import type { Metadata } from "next";
-import { Inter, Sora, Geist_Mono } from "next/font/google";
+import { Inter, Inter_Tight, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
-
-const sora = Sora({
-  variable: "--font-sora",
+const display = Inter_Tight({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400",
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 export const metadata: Metadata = {
-  title: "Agent Readiness",
-  description: "Score how AI agents find, read and use your site.",
+  title: "AP UI — Interface parts, ready to ship.",
+  description:
+    "Accessible, themeable React components built for Next.js and Tailwind.",
 };
-
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${sora.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.variable} ${display.variable} ${mono.variable}`}
       >
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         {children}
       </body>
     </html>
